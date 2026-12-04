@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trouve ton char – Recherche d'autos au Québec</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Trouve ton char</h1>
+    <p>Dis-nous quelle voiture tu cherches, on lance la recherche sur les sites d'annonces du Québec.</p>
+  </header>
+
+  <main>
+    <form id="formulaire">
+      <h2>Ta voiture</h2>
+
+      <div class="ligne">
+        <label>Marque *
+          <input type="text" id="marque" placeholder="ex. Honda" required>
+        </label>
+        <label>Modèle *
+          <input type="text" id="modele" placeholder="ex. Accord" required>
+        </label>
+      </div>
+
+      <div class="ligne">
+        <label>Année
+          <input type="number" id="annee" placeholder="ex. 2022" min="1980" max="2027">
+        </label>
+        <label>Version
+          <input type="text" id="version" placeholder="ex. Sport">
+        </label>
+      </div>
+
+      <div class="ligne">
+        <label>Couleur
+          <select id="couleur">
+            <option value="">Peu importe</option>
+            <option>Blanc</option>
+            <option>Noir</option>
+            <option>Gris</option>
+            <option>Argent</option>
+            <option>Bleu</option>
+            <option>Rouge</option>
+            <option>Vert</option>
+          </select>
+        </label>
+        <label>Kilométrage max (km)
+          <input type="number" id="km" placeholder="ex. 60000" min="0" step="1000">
+        </label>
+      </div>
+
+      <div class="ligne">
+        <label>Prix max ($)
+          <input type="number" id="prix" placeholder="ex. 30000" min="0" step="500">
+        </label>
+        <label>Ville
+          <select id="ville">
+            <option value="quebec">Québec</option>
+            <option value="montreal">Montréal</option>
+            <option value="laval">Laval</option>
+            <option value="gatineau">Gatineau</option>
+            <option value="sherbrooke">Sherbrooke</option>
+            <option value="trois-rivieres">Trois-Rivières</option>
+            <option value="saguenay">Saguenay</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Chercher</button>
+      <p id="erreur"></p>
+    </form>
+
+    <section id="resultats" hidden>
+      <h2>Résultats pour : <span id="resume"></span></h2>
+
+      <h3>Annonces en ligne</h3>
+      <p class="note">Clique sur un site : la recherche s'ouvre avec tes critères déjà entrés.</p>
+      <div id="liens" class="grille"></div>
+
+      <h3>Exemples d'annonces</h3>
+      <p class="note">Annonces fictives pour montrer comment le filtre fonctionne (projet scolaire).</p>
+      <div id="exemples" class="grille"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projet d'équipe – Création de contenu Web, 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
