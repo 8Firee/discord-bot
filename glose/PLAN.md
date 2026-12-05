@@ -20,6 +20,7 @@ Dernière mise à jour : 5 décembre 2026
 | Équipe | Solo, avec l'aide de l'IA. Le fondateur est débutant en code : Claude construit le site et explique comment le modifier. |
 | Temps disponible | 5 à 10 h par semaine |
 | Lancement visé | **Début de la session d'hiver 2027** (vers le 20 janvier, date exacte à vérifier) |
+| Œuvres au lancement | **4 œuvres** (décision du 5 décembre 2026) : *L'enfant de Noé* (Schmitt), *La chambre des officiers* (Dugain), *La dernière classe* (Daudet), *L'aventure de Walter Schnaffs* (Maupassant). On en ajoute au fur et à mesure (demandes, autres plans de cours). |
 | Budget | 100 à 300 $ CA au total. Au départ, on ne dépense que pour le domaine et un abonnement IA. |
 | Technique | **Astro**, hébergé gratuitement sur **Cloudflare Pages**, avec Cloudflare Web Analytics (statistiques sans témoins) |
 
@@ -83,7 +84,9 @@ Dernière mise à jour : 5 décembre 2026
 - [ ] Donner son avis sur le design
 
 ### Phase 2 : le contenu (du 23 décembre au 12 janvier)
-- [ ] **8 œuvres complètes** au lancement, à 2 ou 3 par semaine
+- [ ] **4 œuvres complètes** au lancement (voir « Les décisions prises »), puis on en ajoute au fur et à mesure
+- [ ] Emprunter ou acheter *L'enfant de Noé* et *La chambre des officiers* (environ 10 $ chacun en format poche, ou à la bibliothèque)
+- [ ] Trouver le texte de *La dernière classe* et de *L'aventure de Walter Schnaffs* (domaine public, gratuits en ligne)
 
 ### Phase 3 : les finitions et le lancement (du 13 au 19 janvier)
 - [ ] Relire tout le site sur cellulaire
@@ -234,7 +237,7 @@ Moments clés :
 ---
 
 ## 9. Les pièges à éviter
-1. Vouloir trop de livres au lancement : 8 excellents valent mieux que 30 moyens.
+1. Vouloir trop de livres au lancement : 4 excellents valent mieux que 30 moyens.
 2. Publier sans vérifier : une seule erreur et la crédibilité y passe.
 3. Abandonner après 1 mois : le SEO prend 3 à 6 mois, c'est TikTok qui amène du monde au début.
 4. Négliger ses propres cours : 5 à 10 h par semaine, pas plus.
