@@ -29,7 +29,8 @@ Dernière mise à jour : 5 décembre 2026
 - ❌ Interdit : fleur de lys, logo ou bandeau du gouvernement, « gouv » dans le domaine, le mot « officiel » (risque d'usurpation).
 - **Ne doit pas avoir l'air fait par une IA** : pas de dégradés mauves, pas d'emojis partout, pas de slogans génériques.
 - Pensé d'abord pour le cellulaire.
-- Piste de couleurs : bleu marine profond, blanc cassé, une touche de couleur chaude pour les boutons. **À valider.**
+- Piste de couleurs : bleu marine profond, fond blanc (**pas de fond crème**, c'est un signe d'IA), une touche de couleur chaude pour les boutons. **À valider.**
+- Voir la liste des **20 signes d'un site fait par l'IA** dans `CLAUDE.md` : tous à éviter.
 - Idées de slogan (pas encore choisi) :
   - « La littérature, en clair. »
   - « Les œuvres expliquées, avant l'examen. »
@@ -212,6 +213,27 @@ Moments clés :
 - Mention « Site indépendant, non affilié aux cégeps ni au ministère de l'Éducation ».
 - **Impôts :** garder tous les reçus et déclarer les revenus. Pas de TPS/TVQ à percevoir sous 30 000 $ par année.
 - Pas besoin d'immatriculer une entreprise pour commencer (environ 40 $ au Registraire des entreprises si on veut un nom commercial officiel plus tard).
+
+### La checklist légale et accessibilité (à vérifier avant le lancement)
+Inspirée d'une liste de 20 points envoyée par le fondateur, adaptée à Glose :
+
+**Au lancement (site gratuit) :**
+- [ ] Mentions légales (qui publie le site, comment le joindre)
+- [ ] Politique de confidentialité (Loi 25)
+- [ ] Zéro donnée inutile : on ne demande que ce qui sert vraiment
+- [ ] Témoins (cookies) : on n'en utilise pas, donc pas de bandeau nécessaire. Si on en ajoute un jour : politique + bandeau + consentement.
+- [ ] Audit des outils tiers (statistiques, formulaires, polices) : savoir quelles données ils reçoivent
+- [ ] Consentement d'un parent pour les moins de 14 ans si on collecte leurs données
+- [ ] Possibilité de demander la suppression de ses données (et lien de désinscription si on envoie des courriels)
+- [ ] Zéro faux avis, zéro chiffre inventé, zéro promesse non prouvée (« 100 % de réussite », etc.)
+- [ ] Droits sur les polices et les images (licences libres ou achetées, jamais d'images prises au hasard sur Google)
+- [ ] Accessibilité : texte alternatif sur les images, contraste suffisant des couleurs, navigation au clavier
+
+**Quand la version payante arrive :**
+- [ ] Conditions générales d'utilisation et de vente
+- [ ] Politique de remboursement
+- [ ] Zéro frais caché, prix clair avant le paiement
+- [ ] Zéro piège : annulation de l'abonnement aussi facile que l'inscription
 
 ### Le budget prévu
 | Période | Dépenses | Total |
