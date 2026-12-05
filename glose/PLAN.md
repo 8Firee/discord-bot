@@ -4,7 +4,7 @@
 >
 > Site de résumés détaillés, de quiz et d'examens sur les œuvres littéraires étudiées au **cégep** et au **secondaire** au Québec.
 
-Dernière mise à jour : 3 décembre 2026
+Dernière mise à jour : 5 décembre 2026
 
 ---
 
@@ -47,7 +47,9 @@ Dernière mise à jour : 3 décembre 2026
 
 ### ⏳ En cours ou à faire bientôt
 - [ ] Réserver les réseaux sociaux avec le même @nom partout (`@glose.qc`, `@glose.ca` ou `@glose.etudes`) : TikTok, Instagram, YouTube
-- [ ] Passer à la coop du cégep pour faire la liste des œuvres (prévu le 4 décembre)
+- [x] Passer à la coop du cégep (la liste n'est pas disponible avant la session, voir section 5)
+- [x] Récolter un premier plan de cours : Français 102, Maisonneuve, hiver 2026
+- [ ] Récolter d'autres plans de cours (101, 102, 103, d'autres cégeps)
 - [ ] Envoyer à Claude les outils de design, 2 ou 3 sites dont le look plaît, une couleur préférée
 - [ ] **Vers le 12 décembre : acheter `glose.ca` sur Cloudflare**
   - Registrant type : **Canadian citizen**
@@ -156,6 +158,29 @@ Moments clés :
 - La section « Demande ton livre »
 
 **L'ordre de priorité :** les 8 œuvres de cégep les plus fréquentes, puis les plus demandées sur le site, puis les plus vues sur TikTok, puis le reste.
+
+**Ce qu'on a appris à la coop (4 décembre 2026) :** les profs commandent les livres au début de la session, donc la coop n'a pas la liste avant. Solution : récolter les **plans de cours des sessions passées**, parce que les profs reprennent souvent les mêmes œuvres.
+
+### Les œuvres récoltées
+
+| Œuvre | Auteur | Genre | Cours, cégep, session | Notes |
+|---|---|---|---|---|
+| *L'enfant de Noé* | Éric-Emmanuel Schmitt | Roman (2004) | 102, Maisonneuve, H2026 | Sujet de la dissertation finale (30 %). ⭐ Priorité |
+| *La chambre des officiers* | Marc Dugain | Roman (1998) | 102, Maisonneuve, H2026 | Dissertation de mi-session et contrôle de lecture. ⭐ Priorité |
+| *La dernière classe* | Alphonse Daudet | Nouvelle (1873) | 102, Maisonneuve, H2026 | Domaine public, donc citations libres. Guerre franco-prussienne. |
+| *L'aventure de Walter Schnaffs* | Guy de Maupassant | Nouvelle (1883) | 102, Maisonneuve, H2026 | Domaine public. Guerre franco-prussienne. |
+| Un poème (titre non précisé) | Victor Hugo | Poésie | 102, Maisonneuve, H2026 | Titre à trouver |
+| *Glenn Gould, naissance d'un prodige* | Ivan Calbérac | Théâtre (contemporain) | 102, Maisonneuve, H2026 | Texte distribué par la prof. Plus niche, à garder pour plus tard. |
+
+**Ce qu'il nous manque :**
+- [ ] D'autres plans de cours de 102 (d'autres profs, d'autres cégeps), pour voir quelles œuvres reviennent
+- [ ] Des plans de cours de **101** et de **103** (103 = la littérature québécoise et l'EUF)
+- Attention : d'un cégep à l'autre, le contenu des cours change. À Maisonneuve, le 101 porte sur l'héritage **québécois** et le 102 sur la littérature **française**.
+
+### Ce que le plan de cours nous apprend sur les besoins des élèves
+- Les évaluations : **contrôles de lecture**, paragraphe de développement, introduction et conclusion, **dissertation explicative** (800 mots en 102), compte rendu théâtral.
+- Les profs veulent : situer l'œuvre dans son contexte sociohistorique, repérer les thèmes et les procédés, relier l'œuvre à un courant littéraire (romantisme, réalisme, modernité…).
+- ⚠️ **L'utilisation des robots conversationnels est interdite dans les évaluations** et considérée comme de la fraude. Glose doit donc être un outil pour **comprendre et réviser**, jamais pour faire les travaux à la place de l'élève : pas de dissertations rédigées prêtes à remettre, mais des plans, des pistes et des exemples d'analyse. C'est aussi un argument de crédibilité auprès des profs.
 
 ---
 
