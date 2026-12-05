@@ -1,0 +1,152 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titre: string;
+  description: string;
+}
+
+const { titre, description } = Astro.props;
+const titreComplet = titre === 'Glose' ? 'Glose' : `${titre} | Glose`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const chemin = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:site_name" content="Glose" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+  </head>
+  <body>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="conteneur entete-interieur">
+        <a class="logo" href="/" aria-label="Glose, accueil">Glose</a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="/oeuvres/" aria-current={chemin.startsWith('/oeuvres') ? 'page' : undefined}>Œuvres</a></li>
+            <li><a href="/demande/" aria-current={chemin.startsWith('/demande') ? 'page' : undefined}>Demander un livre</a></li>
+            <li><a href="/a-propos/" aria-current={chemin.startsWith('/a-propos') ? 'page' : undefined}>À propos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="conteneur">
+        <p>
+          Glose est un site indépendant. Il n'est affilié à aucun cégep, à aucune école ni au ministère de
+          l'Éducation du Québec.
+        </p>
+        <p>
+          Glose t'aide à comprendre et à réviser les œuvres. Il ne remplace pas la lecture du livre, et
+          les travaux que tu remets doivent rester les tiens.
+        </p>
+        <ul class="liens-pied">
+          <li><a href="/a-propos/">À propos</a></li>
+          <li><a href="/demande/">Demander un livre</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .saut {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    background: var(--encre);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    z-index: 10;
+  }
+  .saut:focus {
+    top: 1rem;
+  }
+
+  .entete {
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .entete-interieur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--encre);
+    text-decoration: none;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.25rem 0;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  main {
+    padding-bottom: 4rem;
+  }
+
+  .pied {
+    border-top: 1px solid var(--filet);
+    padding: 2rem 0 3rem;
+    font-size: 0.9375rem;
+    color: var(--texte-doux);
+  }
+
+  .pied p {
+    max-width: var(--largeur-texte);
+  }
+
+  .liens-pied {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+</style>

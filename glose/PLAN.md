@@ -4,7 +4,7 @@
 >
 > Site de résumés détaillés, de quiz et d'examens sur les œuvres littéraires étudiées au **cégep** et au **secondaire** au Québec.
 
-Dernière mise à jour : 5 décembre 2026
+Dernière mise à jour : 5 décembre 2026 (base du site construite)
 
 ---
 
@@ -71,9 +71,13 @@ Dernière mise à jour : 5 décembre 2026
 
 ### Phase 1 : construire le site (du 9 au 22 décembre)
 **Claude :**
-- [ ] Maquette : logo, couleurs, page d'accueil, page de livre
-- [ ] Site Astro : accueil, liste des œuvres, page de chaque livre, recherche, fil d'Ariane
-- [ ] Quiz interactif avec correction automatique
+- [x] Première version du design : page d'accueil, page de livre (logo en texte, couleurs, polices)
+- [x] Site Astro dans `glose/site/` : accueil, liste des œuvres, page de chaque livre, recherche, fil d'Ariane
+- [x] Quiz interactif avec correction automatique
+- [x] Page test : *La dernière classe* (brouillon à vérifier avec le texte)
+- [x] Pages : demande de livre (formulaire pas encore branché), à propos, confidentialité (version de travail)
+- [x] Guide pour ajouter un livre : `glose/site/AJOUTER-UN-LIVRE.md`
+- [ ] Logo dessiné (pour l'instant, le nom en texte)
 - [ ] Examen complet avec corrigé
 - [ ] Formulaire « Demande ton livre »
 - [ ] Pages légales : confidentialité (Loi 25), à propos, contact, mention « site indépendant »

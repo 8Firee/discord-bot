@@ -1,0 +1,204 @@
+---
+interface Question {
+  question: string;
+  choix: string[];
+  reponse: number;
+  explication: string;
+}
+
+interface Props {
+  questions: Question[];
+  id: string;
+}
+
+const { questions, id } = Astro.props;
+---
+
+<form class="quiz" data-quiz novalidate>
+  {
+    questions.map((q, i) => (
+      <fieldset class="question" data-reponse={q.reponse}>
+        <legend>
+          <span class="numero">Question {i + 1} sur {questions.length}</span>
+          {q.question}
+        </legend>
+        {q.choix.map((choix, j) => (
+          <label class="choix">
+            <input type="radio" name={`${id}-q${i}`} value={j} />
+            <span>{choix}</span>
+          </label>
+        ))}
+        <p class="retour" hidden />
+        <p class="explication" hidden>
+          {q.explication}
+        </p>
+      </fieldset>
+    ))
+  }
+  <div class="actions">
+    <button type="submit" class="bouton">Vérifier mes réponses</button>
+    <button type="reset" class="recommencer">Recommencer</button>
+  </div>
+  <p class="score" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-quiz]')) {
+    const score = form.querySelector<HTMLElement>('.score')!;
+    const questions = [...form.querySelectorAll<HTMLFieldSetElement>('.question')];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let bonnes = 0;
+      let repondues = 0;
+
+      for (const q of questions) {
+        const attendue = Number(q.dataset.reponse);
+        const coche = q.querySelector<HTMLInputElement>('input:checked');
+        const retour = q.querySelector<HTMLElement>('.retour')!;
+        const explication = q.querySelector<HTMLElement>('.explication')!;
+
+        q.classList.remove('bonne', 'mauvaise');
+        for (const label of q.querySelectorAll('.choix')) label.classList.remove('attendue');
+
+        if (!coche) {
+          retour.hidden = false;
+          retour.textContent = 'Pas de réponse.';
+          explication.hidden = true;
+          continue;
+        }
+
+        repondues++;
+        const correcte = Number(coche.value) === attendue;
+        if (correcte) bonnes++;
+        q.classList.add(correcte ? 'bonne' : 'mauvaise');
+        q.querySelectorAll('.choix')[attendue]?.classList.add('attendue');
+        retour.hidden = false;
+        retour.textContent = correcte ? 'Bonne réponse.' : 'Ce n’est pas la bonne réponse.';
+        explication.hidden = false;
+      }
+
+      const total = questions.length;
+      score.textContent =
+        repondues < total
+          ? `${bonnes} bonne(s) réponse(s) sur ${total}. Il te reste ${total - repondues} question(s) sans réponse.`
+          : `Résultat : ${bonnes} sur ${total}.`;
+    });
+
+    form.addEventListener('reset', () => {
+      for (const q of questions) {
+        q.classList.remove('bonne', 'mauvaise');
+        for (const label of q.querySelectorAll('.choix')) label.classList.remove('attendue');
+        q.querySelector<HTMLElement>('.retour')!.hidden = true;
+        q.querySelector<HTMLElement>('.explication')!.hidden = true;
+      }
+      score.textContent = '';
+    });
+  }
+</script>
+
+<style>
+  .quiz {
+    max-width: var(--largeur-texte);
+  }
+
+  .question {
+    border: 1px solid var(--filet);
+    border-radius: 8px;
+    padding: 1.25rem 1.25rem 1rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .question.bonne {
+    border-color: var(--succes);
+  }
+
+  .question.mauvaise {
+    border-color: var(--erreur);
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  legend + * {
+    clear: both;
+  }
+
+  .numero {
+    display: block;
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--texte-doux);
+  }
+
+  .choix {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.6rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .choix:hover {
+    background: var(--fond-doux);
+  }
+
+  .choix input {
+    margin-top: 0.35rem;
+    accent-color: var(--encre);
+    flex-shrink: 0;
+  }
+
+  .choix.attendue {
+    background: #e8f3ed;
+  }
+
+  .retour {
+    font-weight: 600;
+    margin: 0.75rem 0 0.25rem;
+  }
+
+  .bonne .retour {
+    color: var(--succes);
+  }
+
+  .mauvaise .retour {
+    color: var(--erreur);
+  }
+
+  .explication {
+    margin: 0;
+    color: var(--texte);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .recommencer {
+    font: 500 1rem/1 var(--sans);
+    background: none;
+    border: 0;
+    color: var(--encre);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    padding: 0.85rem 0.25rem;
+  }
+
+  .score {
+    font-weight: 600;
+    color: var(--encre);
+    margin-top: 1rem;
+  }
+</style>

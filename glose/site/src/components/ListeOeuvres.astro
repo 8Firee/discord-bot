@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+
+const oeuvres = (await getCollection('oeuvres')).sort((a, b) =>
+  a.data.titre.localeCompare(b.data.titre, 'fr'),
+);
+
+// Œuvres prévues, pas encore rédigées. On les affiche pour que l'élève sache qu'elles arrivent.
+const aVenir = [
+  { titre: "L'enfant de Noé", auteur: 'Éric-Emmanuel Schmitt' },
+  { titre: 'La chambre des officiers', auteur: 'Marc Dugain' },
+  { titre: "L'aventure de Walter Schnaffs", auteur: 'Guy de Maupassant' },
+];
+---
+
+<div class="recherche">
+  <label for="filtre">Chercher une œuvre ou un auteur</label>
+  <input id="filtre" type="search" autocomplete="off" placeholder="Ex. : Daudet, La dernière classe" data-filtre />
+</div>
+
+<ul class="liste" data-liste>
+  {
+    oeuvres.map((o) => (
+      <li data-cherche={`${o.data.titre} ${o.data.auteur}`.toLowerCase()}>
+        <a href={`/oeuvres/${o.id}/`}>
+          <span class="titre">{o.data.titre}</span>
+          <span class="meta">
+            {o.data.auteur}, {o.data.annee} · {o.data.genre} · {o.data.cours.join(', ')}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<p class="aucun discret" hidden data-aucun>
+  Aucune œuvre trouvée. <a href="/demande/">Demande-la ici</a> et on l'ajoutera.
+</p>
+
+<h2 class="venir-titre">Bientôt sur Glose</h2>
+<ul class="liste venir">
+  {
+    aVenir.map((o) => (
+      <li data-cherche={`${o.titre} ${o.auteur}`.toLowerCase()}>
+        <span class="titre">{o.titre}</span>
+        <span class="meta">{o.auteur} · en préparation</span>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  const champ = document.querySelector<HTMLInputElement>('[data-filtre]');
+  const aucun = document.querySelector<HTMLElement>('[data-aucun]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-liste] li')];
+  const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  champ?.addEventListener('input', () => {
+    const q = normaliser(champ.value.trim());
+    let visibles = 0;
+    for (const li of items) {
+      const ok = !q || normaliser(li.dataset.cherche ?? '').includes(q);
+      li.hidden = !ok;
+      if (ok) visibles++;
+    }
+    if (aucun) aucun.hidden = visibles > 0;
+  });
+</script>
+
+<style>
+  .recherche {
+    max-width: 32rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .recherche label {
+    display: block;
+    font-weight: 600;
+    color: var(--encre);
+    margin-bottom: 0.4rem;
+  }
+
+  .recherche input {
+    width: 100%;
+    font: inherit;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #b9c0c9;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--texte);
+  }
+
+  .recherche input:focus {
+    border-color: var(--encre);
+    outline: 2px solid var(--encre);
+    outline-offset: 0;
+  }
+
+  .liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--filet);
+    max-width: 48rem;
+  }
+
+  .liste li {
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .liste a,
+  .venir li {
+    display: block;
+    padding: 1rem 0.25rem;
+    text-decoration: none;
+  }
+
+  .liste a:hover .titre {
+    color: var(--action);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .titre {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  .meta {
+    display: block;
+    color: var(--texte-doux);
+    font-size: 0.9375rem;
+  }
+
+  .venir-titre {
+    font-size: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .venir .titre {
+    color: var(--texte-doux);
+    font-size: 1.15rem;
+  }
+</style>

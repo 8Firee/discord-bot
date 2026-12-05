@@ -1,0 +1,249 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Quiz from '../../components/Quiz.astro';
+
+export async function getStaticPaths() {
+  const oeuvres = await getCollection('oeuvres');
+  return oeuvres.map((oeuvre) => ({ params: { id: oeuvre.id }, props: { oeuvre } }));
+}
+
+const { oeuvre } = Astro.props;
+const d = oeuvre.data;
+const { Content, headings } = await render(oeuvre);
+const sections = headings.filter((h) => h.depth === 2);
+const aUnQuiz = d.quiz.length > 0;
+---
+
+<Base titre={`${d.titre} (${d.auteur}) : résumé et analyse`} description={d.description}>
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/oeuvres/">Œuvres</a></li>
+        <li aria-current="page">{d.titre}</li>
+      </ol>
+    </nav>
+
+    <header class="tete">
+      <h1>{d.titre}</h1>
+      <p class="auteur">{d.auteur}, {d.annee}</p>
+    </header>
+
+    {
+      d.brouillon && (
+        <p class="avis-brouillon">
+          <strong>Brouillon.</strong> Cette page n'a pas encore été vérifiée avec le texte de l'œuvre. Ne
+          t'y fie pas pour un examen.
+        </p>
+      )
+    }
+
+    <div class="mise-en-page">
+      <aside class="sommaire">
+        <details data-sommaire>
+          <summary>Dans cette page</summary>
+          <ol>
+            {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            {aUnQuiz && <li><a href="#quiz">Quiz</a></li>}
+          </ol>
+        </details>
+      </aside>
+
+      <article class="contenu">
+        <dl class="fiche">
+          <div><dt>Auteur</dt><dd>{d.auteur}</dd></div>
+          <div><dt>Publication</dt><dd>{d.annee}{d.recueil && <>, dans <cite>{d.recueil}</cite></>}</dd></div>
+          <div><dt>Genre</dt><dd>{d.genre}</dd></div>
+          <div><dt>Courant</dt><dd>{d.courant}</dd></div>
+          <div><dt>Étudiée en</dt><dd>{d.cours.join(', ')}</dd></div>
+          <div><dt>Temps de lecture de l'œuvre</dt><dd>{d.lecture}</dd></div>
+        </dl>
+
+        <div class="texte">
+          <Content />
+        </div>
+
+        {
+          aUnQuiz && (
+            <section aria-labelledby="quiz">
+              <h2 id="quiz">Quiz</h2>
+              <p class="discret">
+                {d.quiz.length} questions pour vérifier que tu as bien compris. Les réponses s'affichent quand tu
+                cliques sur « Vérifier mes réponses ».
+              </p>
+              <Quiz questions={d.quiz} id={oeuvre.id} />
+            </section>
+          )
+        }
+      </article>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Sommaire ouvert sur grand écran, fermé sur cellulaire pour ne pas pousser le contenu vers le bas.
+  const sommaire = document.querySelector<HTMLDetailsElement>('[data-sommaire]');
+  const grandEcran = window.matchMedia('(min-width: 60rem)');
+  const ajuster = () => {
+    if (sommaire) sommaire.open = grandEcran.matches;
+  };
+  ajuster();
+  grandEcran.addEventListener('change', ajuster);
+</script>
+
+<style>
+  .fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 2rem;
+    font-size: 0.9375rem;
+    color: var(--texte-doux);
+  }
+
+  .fil li + li::before {
+    content: '/';
+    margin: 0 0.6rem;
+    color: var(--filet);
+  }
+
+  .tete {
+    max-width: var(--largeur-texte);
+  }
+
+  .auteur {
+    font-size: 1.25rem;
+    color: var(--texte-doux);
+    margin-bottom: 1.5rem;
+  }
+
+  .avis-brouillon {
+    max-width: var(--largeur-texte);
+    border: 1px solid #e2b9a6;
+    background: #fbf1ec;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .mise-en-page {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 60rem) {
+    .mise-en-page {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+    .sommaire details {
+      position: sticky;
+      top: 1.5rem;
+    }
+  }
+
+  @media (max-width: 59.99rem) {
+    .sommaire details {
+      border: 1px solid var(--filet);
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+    }
+  }
+
+  .sommaire summary {
+    font-weight: 600;
+    color: var(--encre);
+    cursor: pointer;
+    padding: 0.25rem 0;
+  }
+
+  .sommaire ol {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .sommaire li {
+    padding: 0.3rem 0;
+  }
+
+  .sommaire a {
+    text-decoration: none;
+  }
+
+  .sommaire a:hover {
+    text-decoration: underline;
+  }
+
+  .contenu {
+    min-width: 0;
+  }
+
+  .fiche {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem 2rem;
+    max-width: var(--largeur-texte);
+    margin: 0 0 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--filet);
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .fiche dt {
+    font-size: 0.875rem;
+    color: var(--texte-doux);
+  }
+
+  .fiche dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .texte {
+    max-width: var(--largeur-texte);
+  }
+
+  .texte :global(h2) {
+    scroll-margin-top: 1rem;
+  }
+
+  .texte :global(blockquote) {
+    margin: 1.5rem 0 0.5rem;
+    padding: 0 0 0 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--encre);
+    position: relative;
+  }
+
+  .texte :global(blockquote::before) {
+    content: '«';
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+    font-size: 1.6rem;
+    color: var(--action);
+  }
+
+  .texte :global(blockquote p) {
+    margin: 0;
+  }
+
+  .texte :global(ul),
+  .texte :global(ol) {
+    padding-left: 1.25rem;
+  }
+
+  .texte :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  #quiz {
+    scroll-margin-top: 1rem;
+  }
+</style>

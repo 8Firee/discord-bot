@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titre="Demander un livre"
+  description="Ton livre n'est pas sur Glose? Demande-le. Les œuvres les plus demandées sont ajoutées en premier."
+>
+  <div class="conteneur page-texte">
+    <h1>Demander un livre</h1>
+    <p>
+      Dis-nous quelle œuvre tu dois lire. On regroupe les demandes, et les livres les plus demandés sont préparés
+      en premier.
+    </p>
+
+    <form data-demande>
+      <div class="champ">
+        <label for="titre">Titre de l'œuvre</label>
+        <input id="titre" name="titre" required />
+      </div>
+      <div class="champ">
+        <label for="auteur">Auteur</label>
+        <span class="aide" id="aide-auteur">Si tu ne le sais pas, laisse vide.</span>
+        <input id="auteur" name="auteur" aria-describedby="aide-auteur" />
+      </div>
+      <div class="champ">
+        <label for="niveau">Ton niveau</label>
+        <select id="niveau" name="niveau" required>
+          <option value="">Choisis</option>
+          <optgroup label="Cégep">
+            <option>Français 101</option>
+            <option>Français 102</option>
+            <option>Français 103</option>
+            <option>Autre cours au cégep</option>
+          </optgroup>
+          <optgroup label="Secondaire">
+            <option>Secondaire 1</option>
+            <option>Secondaire 2</option>
+            <option>Secondaire 3</option>
+            <option>Secondaire 4</option>
+            <option>Secondaire 5</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="examen">Date de ton examen</label>
+        <span class="aide" id="aide-examen">Facultatif. Ça nous aide à savoir quoi faire en premier.</span>
+        <input id="examen" name="examen" type="date" aria-describedby="aide-examen" />
+      </div>
+      <button class="bouton" type="submit">Envoyer ma demande</button>
+      <p class="discret note">
+        On ne te demande ni ton nom ni ton courriel.
+      </p>
+      <p class="message" role="status" aria-live="polite" hidden data-message></p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  // Le formulaire sera branché à un vrai service au lancement.
+  const form = document.querySelector<HTMLFormElement>('[data-demande]');
+  const message = document.querySelector<HTMLElement>('[data-message]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !message) return;
+    message.hidden = false;
+    message.textContent =
+      "Le formulaire n'est pas encore branché : le site est en construction. Ta demande n'a pas été envoyée.";
+  });
+</script>
+
+<style>
+  form {
+    margin-top: 2rem;
+  }
+  .note {
+    font-size: 0.9375rem;
+    margin-top: 1rem;
+  }
+  .message {
+    font-weight: 600;
+    color: var(--encre);
+  }
+</style>

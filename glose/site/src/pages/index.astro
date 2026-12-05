@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import ListeOeuvres from '../components/ListeOeuvres.astro';
+---
+
+<Base
+  titre="Glose"
+  description="Résumés détaillés, analyses et quiz sur les œuvres étudiées au cégep et au secondaire au Québec. Pour réviser avant ton examen."
+>
+  <div class="conteneur">
+    <section class="intro">
+      <h1>Les œuvres du cégep, expliquées pour ton examen</h1>
+      <p class="chapeau">
+        Résumés détaillés, personnages, thèmes, procédés d'écriture et citations à connaître, avec un quiz
+        pour vérifier que tu as compris. Chaque page est relue avec le livre en main.
+      </p>
+    </section>
+
+    <section aria-labelledby="titre-oeuvres">
+      <h2 id="titre-oeuvres" class="visuellement-cache">Les œuvres</h2>
+      <ListeOeuvres />
+    </section>
+
+    <section class="demande" aria-labelledby="titre-demande">
+      <h2 id="titre-demande">Ton livre n'est pas dans la liste?</h2>
+      <p>
+        Dis-nous quelle œuvre tu étudies et pour quand est ton examen. Les livres les plus demandés passent en
+        premier.
+      </p>
+      <a class="bouton" href="/demande/">Demander un livre</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    max-width: 44rem;
+    padding: 3rem 0 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      padding: 4.5rem 0 2.5rem;
+    }
+  }
+
+  .chapeau {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--texte-doux);
+  }
+
+  .demande {
+    max-width: 48rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--filet);
+  }
+
+  .demande h2 {
+    margin-top: 0;
+  }
+</style>
